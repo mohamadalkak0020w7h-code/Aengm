@@ -27,16 +27,22 @@ jobs:
       - name: Setup Android SDK
         uses: android-actions/setup-android@v3
 
-      - name: Prepare web assets in www/
+      - name: Prepare web assets and Capacitor config
         run: |
           mkdir -p www
           cp index.html www/index.html
+          cat << 'EOF' > capacitor.config.json
+          {
+            "appId": "com.almaari.erp",
+            "appName": "Almaari ERP",
+            "webDir": "www"
+          }
+          EOF
 
-      - name: Initialize Capacitor Android project
+      - name: Install Capacitor and add Android
         run: |
           npm init -y
           npm install @capacitor/core @capacitor/cli @capacitor/android
-          npx cap init "Almaari ERP" "com.almaari.erp" --web-dir=www
           npx cap add android
           npx cap copy android
 
